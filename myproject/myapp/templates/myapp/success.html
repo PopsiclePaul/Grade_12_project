@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Success</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <style>
+        body {
+            background: url('https://c4.wallpaperflare.com/wallpaper/707/220/899/gradient-blue-pink-abstract-art-wallpaper-preview.jpg') no-repeat center center fixed;
+            background-size: cover;
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            transition: opacity 1s ease; /* Add transition to body */
+        }
+        .container {
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            padding: 2rem;
+            max-width: 600px;
+            width: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            box-sizing: border-box;
+        }
+        h1, p {
+            color: white;
+        }
+        @keyframes firework {
+            0% {
+                transform: scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(0);
+                opacity: 0;
+            }
+        }
+        @keyframes move {
+            0% {
+                transform: translate(0, 0);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(300px, 300px);
+                opacity: 0;
+            }
+        }
+        .firework-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        .firework {
+            position: absolute;
+            border-radius: 50%;
+            width: 8px;
+            height: 8px;
+            background-color: white;
+            opacity: 0;
+            animation: firework 2s ease-out forwards, move 2s ease-out forwards;
+        }
+        .fade-out {
+            opacity: 0;
+            transition: opacity 1s ease;
+        }
+    </style>
+</head>
+<body>
+    <div class="container mt-5">
+        <h1 class="text-center">Thank You!</h1>
+        <p class="text-center">Your message has been sent successfully.</p>
+        <div class="text-center mt-4">
+            <a href="#" id="back-to-home" class="btn btn-primary">Back to Home</a>
+        </div>
+    </div>
+    <div class="firework-container"></div>
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.3/dist/umd/popper.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            function fireConfetti() {
+                confetti({
+                    particleCount: 1000,
+                    spread: 100,
+                    origin: { y: 0.7 },
+                    colors: ['#33F9FF', '#F633FF', '#4C33FF'],
+                    shapes: ['circle', 'square'],
+                    gravity: 0.5,
+                    startVelocity: 55
+                });
+            }
+
+            function createFirework(x, y) {
+                const numParticles = 150;
+                const fireworkContainer = document.querySelector('.firework-container');
+
+                for (let i = 0; i < numParticles; i++) {
+                    const particle = document.createElement('div');
+                    particle.classList.add('firework');
+                    particle.style.left = `${x}px`;
+                    particle.style.top = `${y}px`;
+                    particle.style.width = `${Math.random() * 10 + 3}px`;
+                    particle.style.height = particle.style.width;
+                    particle.style.backgroundColor = `hsl(${Math.random() * 360}, 100%, 50%)`;
+                    particle.style.opacity = Math.random();
+
+                    const angle = Math.random() * 2 * Math.PI;
+                    const speed = Math.random() * 150 + 100;
+                    const duration = Math.random() * 1 + 2;
+
+                    particle.style.animation = `firework ${duration + 1}s ease-out forwards, move ${duration + 1}s ease-out forwards`;
+                    particle.style.transform = `translate(${Math.cos(angle) * speed}px, ${Math.sin(angle) * speed}px)`;
+
+                    fireworkContainer.appendChild(particle);
+
+                    particle.addEventListener('animationend', () => {
+                        particle.remove();
+                    });
+                }
+            }
+
+            function triggerFireworks() {
+                const numFireworks = 8;
+
+                for (let i = 0; i < numFireworks; i++) {
+                    const x = Math.random() * window.innerWidth;
+                    const y = Math.random() * window.innerHeight;
+                    createFirework(x, y);
+                }
+            }
+
+            fireConfetti();
+            triggerFireworks();
+
+            // Handle "Back to Home" button click
+            document.getElementById('back-to-home').addEventListener('click', function() {
+                const container = document.querySelector('.container');
+                container.classList.add('fade-out');
+                setTimeout(() => {
+                    window.location.href = '{% url "home" %}'; // Redirect to home page; adjust URL as needed
+                }, 500); // Match this duration with the CSS transition duration
+            });
+        });
+    </script>
+</body>
+</html>

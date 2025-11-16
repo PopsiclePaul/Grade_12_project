@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <style>
+        body {
+            background: url('https://c4.wallpaperflare.com/wallpaper/707/220/899/gradient-blue-pink-abstract-art-wallpaper-preview.jpg') no-repeat center center fixed;
+            background-size: cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+        .container {
+            position: relative;
+            background: rgba(255, 255, 255, 0.8);
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            max-width: 600px;
+            width: 100%;
+            backdrop-filter: blur(8px);
+            transition: opacity 0.5s ease-in-out;
+        }
+        .fade-out {
+            opacity: 0;
+        }
+        .form-floating {
+            position: relative;
+            margin-bottom: 1.5rem;
+        }
+        .form-floating > input,
+        .form-floating > select {
+            padding-left: 1.5rem;
+            background: rgba(255, 255, 255, 0.9);
+            border: 1px solid rgba(0, 0, 0, 0.2);
+            border-radius: 4px;
+        }
+        .form-floating > label {
+            position: absolute;
+            top: 50%;
+            left: 0.75rem;
+            transform: translateY(-50%);
+            transition: all 0.2s ease-in-out;
+            color: rgba(0, 0, 0, 0.6);
+        }
+        .form-floating > .form-control:focus ~ label,
+        .form-floating > .form-control:not(:placeholder-shown) ~ label {
+            top: -0.75rem;
+            left: 0.75rem;
+            font-size: 75%;
+            color: #495057;
+            transform: translateY(0);
+        }
+        .btn-primary, .btn-secondary {
+            border-radius: 4px;
+        }
+        .button-group {
+            display: flex;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+        .button-group .btn {
+            flex: 1;
+            border-radius: 4px;
+        }
+        /* Custom styling for select dropdown */
+        .form-floating > select {
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 4px;
+            padding: 0.75rem 1.5rem;
+            border: 1px solid rgba(0, 0, 0, 0.2);
+            font-size: 1rem;
+            cursor: pointer;
+        }
+        .form-floating > select::-ms-expand {
+            display: none;
+        }
+        .form-floating > select:focus,
+        .form-floating > select:not(:placeholder-shown) {
+            background-color: rgba(255, 255, 255, 0.9);
+            border-color: #495057;
+        }
+        .custom-arrow {
+            position: absolute;
+            top: 50%;
+            right: 1rem;
+            transform: translateY(-50%);
+            pointer-events: none;
+            color: rgba(0, 0, 0, 0.6);
+            font-size: 1rem;
+        }
+        .form-floating select {
+            padding-right: 2.5rem; /* Ensure there's space for the arrow */
+        }
+        .form-floating:nth-of-type(2) {
+            margin-bottom: 1.5rem; /* Margin between dropdowns */
+        }
+        /* Styling for the password visibility toggle */
+        .password-container {
+            position: relative;
+        }
+        .password-container input[type="password"] {
+            padding-right: 2.5rem; /* Space for the toggle button */
+        }
+        .password-toggle {
+            position: absolute;
+            top: 50%;
+            right: 1rem;
+            transform: translateY(-50%);
+            cursor: pointer;
+            color: rgba(0, 0, 0, 0.6);
+            font-size: 1.25rem; /* Font size for the eye icon */
+        }
+    </style>
+</head>
+<body>
+    <div class="container mt-5">
+        <div class="card shadow-lg">
+            <div class="card-body">
+                <h2 class="text-center mb-4">Registration</h2>
+                <form method="post" action="{% url 'contact' %}" id="contactForm">
+                    {% csrf_token %}
+                    <div class="form-floating mb-3">
+                        <input type="text" class="form-control" id="name" name="name" placeholder="Enter your name">
+                        <label for="name">Name</label>
+                    </div>
+                    <div class="form-floating mb-3">
+                        <select class="form-select" id="course" name="course">
+                            <option value="Nursery">Nursery</option>
+                            <option value="LKG">LKG</option>
+                            <option value="UKG">UKG</option>
+                            <option value="Class I">Class I</option>
+                            <option value="Class II">Class II</option>
+                            <option value="Class III">Class III</option>
+                            <option value="Class IV">Class IV</option>
+                            <option value="Class V">Class V</option>
+                            <option value="Class VI">Class VI</option>
+                            <option value="Class VII">Class VII</option>
+                            <option value="Class VIII">Class VIII</option>
+                            <option value="Class IX">Class IX</option>
+                            <option value="Class X">Class X</option>
+                            <option value="Class XI Science">Class XI Science</option>
+                            <option value="Class XI Commerce">Class XI Commerce</option>
+                            <option value="Class XI Humanities">Class XI Humanities</option>
+                            <option value="Class XI Arts">Class XI Arts</option>
+                            <option value="Class XII Science">Class XII Science</option>
+                            <option value="Class XII Commerce">Class XII Commerce</option>
+                            <option value="Class XII Humanities">Class XII Humanities</option>
+                            <option value="Class XII Arts">Class XII Arts</option>
+                            <option value="" selected>Select your class</option>
+                        </select>
+                        <span class="custom-arrow">▼</span>
+                    </div>
+                    <div class="form-floating mb-3 password-container">
+                        <input type="password" class="form-control" id="password" name="pwd" placeholder="Enter your password">
+                        <label for="password">Password</label>
+                        <span class="password-toggle" id="togglePassword">🙈</span>
+                    </div>
+                    <div class="form-floating mb-3">
+                        <input type="text" class="form-control" id="contact" name="contactno" placeholder="Enter your contact number">
+                        <label for="contact">Contact No</label>
+                    </div>
+                    <div class="form-floating mb-3">
+                        <input type="email" class="form-control" id="email" name="email" placeholder="Enter your email address">
+                        <label for="email">Email</label>
+                    </div>
+                    <div class="form-floating mb-3">
+                        <input type="text" class="form-control" id="address" name="address" placeholder="Enter your address">
+                        <label for="address">Address</label>
+                    </div>
+                    <div class="button-group mb-3">
+                        <button type="submit" class="btn btn-primary">Submit</button>
+                        <button type="button" class="btn btn-secondary" id="backToHome">Back To Home</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const form = document.getElementById('contactForm');
+            const passwordInput = document.getElementById('password');
+            const togglePassword = document.getElementById('togglePassword');
+            
+            form.addEventListener('submit', function(event) {
+                event.preventDefault(); // Prevent default form submission
+                const container = document.querySelector('.container');
+                container.classList.add('fade-out');
+                setTimeout(() => {
+                    form.submit(); // Submit the form after fade-out effect
+                }, 500); // Match this duration with the CSS transition duration
+            });
+
+            document.getElementById('backToHome').addEventListener('click', function() {
+                const container = document.querySelector('.container');
+                container.classList.add('fade-out');
+                setTimeout(() => {
+                    window.location.href = '{% url "home" %}'; // Redirect to home page
+                }, 500); // Match this duration with the CSS transition duration
+            });
+
+            togglePassword.addEventListener('click', function() {
+                const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+                passwordInput.setAttribute('type', type);
+                togglePassword.textContent = type === 'password' ? '🙉' : '🙈'; 
+            });
+        });
+    </script>
+</body>
+</html>

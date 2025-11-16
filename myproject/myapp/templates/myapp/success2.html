@@ -1,0 +1,77 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Success</title>
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: url('https://c4.wallpaperflare.com/wallpaper/707/220/899/gradient-blue-pink-abstract-art-wallpaper-preview.jpg') no-repeat center center fixed;
+            background-size: cover;
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+        .container {
+            background-color: rgba(0, 0, 0, 0.6);
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+            padding: 2rem;
+            max-width: 600px;
+            width: 100%;
+            transition: opacity 0.5s ease-in-out;
+        }
+        .fade-out {
+            opacity: 0;
+        }
+        h2 {
+            color: white;
+        }
+        .btn-primary {
+            background-color: #007bff;
+            border: none;
+        }
+        .btn-primary:hover {
+            background-color: #0056b3;
+        }
+        .img-fluid {
+            max-width: 100%;
+            height: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="row justify-content-center mt-5">
+            <div class="col-md-8">
+                <h2 class="text-center">Success!</h2>
+                <p class="text-center">Your QR code has been generated and is displayed below:</p>
+                {% if qr_image_url %}
+                <img src="{{ qr_image_url }}?{{ timestamp }}" alt="QR Code" class="img-fluid mx-auto d-block">
+                {% else %}
+                    <p class="text-center">No QR code available.</p>
+                {% endif %}
+                <div class="text-center mt-3">
+                    <a href="{% url 'login' %}" id="back-to-login" class="btn btn-primary">Back to Login</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        document.getElementById('back-to-login').addEventListener('click', function(event) {
+            event.preventDefault(); // Prevent default anchor behavior
+            const container = document.querySelector('.container');
+            container.classList.add('fade-out');
+            setTimeout(() => {
+                window.location.href = '{% url "login" %}'; // Redirect to login page
+            }, 500); // Match this duration with the CSS transition duration
+        });
+    </script>
+</body>
+</html>
